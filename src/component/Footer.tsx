@@ -67,7 +67,7 @@ const Footer = () => {
           </p>
 
           <p>
-           Made with ❤️ by Guruket Pathak
+           Made with ❤️ by Ishant Pathak
           </p>
         </div>
 
