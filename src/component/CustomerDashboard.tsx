@@ -1,12 +1,34 @@
 import React, { useState } from "react";
 
-const CustomerDashboard = () => {
-  const [pickup, setPickup] = useState("");
-  const [drop, setDrop] = useState("");
-  const [showRiders, setShowRiders] = useState(false);
-  const [lastRide, setLastRide] = useState(null);
+/* =======================
+   TYPES
+======================= */
 
-  const riders = [
+type Rider = {
+  id: number;
+  name: string;
+  vehicle: string;
+  rating: number;
+  price: number;
+  eta: string;
+};
+
+type LastRide = Rider & {
+  route: string;
+  time: string;
+};
+
+/* =======================
+   COMPONENT
+======================= */
+
+const CustomerDashboard: React.FC = () => {
+  const [pickup, setPickup] = useState<string>("");
+  const [drop, setDrop] = useState<string>("");
+  const [showRiders, setShowRiders] = useState<boolean>(false);
+  const [lastRide, setLastRide] = useState<LastRide | null>(null);
+
+  const riders: Rider[] = [
     {
       id: 1,
       name: "Rohit Verma",
@@ -33,12 +55,12 @@ const CustomerDashboard = () => {
     },
   ];
 
-  const handleFindRide = () => {
+  const handleFindRide = (): void => {
     if (!pickup || !drop) return;
     setShowRiders(true);
   };
 
-  const handleBookRide = (rider) => {
+  const handleBookRide = (rider: Rider): void => {
     setLastRide({
       ...rider,
       route: `${pickup} → ${drop}`,
@@ -48,20 +70,19 @@ const CustomerDashboard = () => {
   };
 
   return (
-   <div className="min-h-screen bg-gradient-to-br from-green-200 to-green-400 pt-24">
-
-
+    <div className="min-h-screen bg-gradient-to-br from-green-200 to-green-400 pt-24">
+      
       {/* HEADER */}
-     <div className="max-w-xl mx-auto mb-10 text-center font-serif">
-  <h1 className="text-4xl font-bold text-green-900">
-    Customer Dashboard
-  </h1>
-</div>
+      <div className="max-w-xl mx-auto mb-10 text-center font-serif">
+        <h1 className="text-4xl font-bold text-green-900">
+          Customer Dashboard
+        </h1>
+      </div>
 
       {/* MAIN GRID */}
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
 
-        {/* LEFT - PROFILE CARD */}
+        {/* PROFILE CARD */}
         <div className="bg-white p-8 rounded-3xl shadow-xl flex flex-col items-center">
           <img
             src="/Static/logo/img2.png"
@@ -69,17 +90,15 @@ const CustomerDashboard = () => {
             className="w-28 h-28 rounded-full border-4 border-green-600 mb-4"
           />
           <h2 className="text-2xl font-bold text-gray-800">
-            Ishant Pathak
+            Guruket Pathak
           </h2>
           <p className="text-gray-500 mb-6">📍 Indore</p>
 
-          {/* WALLET */}
           <div className="bg-green-100 border border-green-300 p-5 rounded-2xl w-full text-center">
             <p className="text-sm text-gray-600">Wallet Balance</p>
             <p className="text-3xl font-bold text-green-800">₹420</p>
           </div>
 
-          {/* STATS */}
           <div className="mt-6 w-full grid grid-cols-2 gap-4 text-center">
             <div className="bg-gray-100 p-4 rounded-xl">
               <p className="text-sm text-gray-500">Total Rides</p>
@@ -92,7 +111,7 @@ const CustomerDashboard = () => {
           </div>
         </div>
 
-        {/* CENTER - BOOK RIDE */}
+        {/* BOOK RIDE SECTION */}
         <div className="bg-white p-8 rounded-3xl shadow-xl lg:col-span-2">
           <h2 className="text-2xl font-bold text-green-800 mb-6 text-center">
             🚕 Book a Ride
@@ -103,14 +122,18 @@ const CustomerDashboard = () => {
               type="text"
               placeholder="Pickup location"
               value={pickup}
-              onChange={(e) => setPickup(e.target.value)}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                setPickup(e.target.value)
+              }
               className="w-full p-4 border rounded-xl"
             />
             <input
               type="text"
               placeholder="Drop location"
               value={drop}
-              onChange={(e) => setDrop(e.target.value)}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                setDrop(e.target.value)
+              }
               className="w-full p-4 border rounded-xl"
             />
           </div>
@@ -130,7 +153,7 @@ const CustomerDashboard = () => {
               </h3>
 
               <div className="space-y-4">
-                {riders.map((rider) => (
+                {riders.map((rider: Rider) => (
                   <div
                     key={rider.id}
                     className="bg-gray-100 p-5 rounded-xl flex justify-between items-center"
@@ -187,7 +210,7 @@ const CustomerDashboard = () => {
             </div>
           )}
 
-          {/* RECENT RIDES (UNCHANGED) */}
+          {/* RECENT RIDES */}
           <div className="mt-10">
             <h3 className="text-lg font-bold text-gray-700 mb-4">
               Recent Rides

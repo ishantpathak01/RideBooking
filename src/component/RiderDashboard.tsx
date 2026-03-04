@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 
-const RiderDashboard = () => {
-  const [online, setOnline] = useState(true);
-  const [popup, setPopup] = useState(null); // "accept" | "reject" | null
+const RiderDashboard: React.FC = () => {
+  const [online, setOnline] = useState<boolean>(true);
+
+  // ✅ FIXED TYPE HERE
+  const [popup, setPopup] = useState<"accept" | "reject" | null>(null);
 
   return (
     <div className="min-h-screen bg-gray-300 pt-24 px-6">
@@ -97,7 +99,7 @@ const RiderDashboard = () => {
         </div>
       </div>
 
-      {/* CENTER POPUP (ONLY ADDITION) */}
+      {/* POPUP */}
       {popup && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-xl p-6 w-[300px] text-center shadow-lg">

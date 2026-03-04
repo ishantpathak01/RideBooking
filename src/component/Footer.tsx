@@ -37,7 +37,7 @@ const Footer = () => {
               Services
             </h3>
             <ul className="space-y-2 text-sm text-green-300">
-              <li link className="hover:text-lime-300 cursor-pointer">Book a Ride</li>
+              <li className="hover:text-lime-300 cursor-pointer">Book a Ride</li>
               <li className="hover:text-lime-300 cursor-pointer">Become a Rider</li>
               <li className="hover:text-lime-300 cursor-pointer">EV Fleet</li>
             </ul>
@@ -67,7 +67,7 @@ const Footer = () => {
           </p>
 
           <p>
-           Made with ❤️ by Ishant Pathak
+           Made with ❤️ by Guruket Pathak
           </p>
         </div>
 
