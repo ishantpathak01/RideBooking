@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -33,25 +34,24 @@ const Navbar = () => {
         </div>
 
         {/* DESKTOP LINKS */}
-       <div className="hidden md:flex items-center gap-8 font-serif">
+        <div className="hidden md:flex items-center gap-8 font-serif">
 
-  <a href="/Home" className="flex items-center gap-2 hover:text-teal-300 font-medium">
-    <img src="/Static/Img/home.png" alt="Home" className="w-5 h-5" />
-    Home
-  </a>
+          <Link to="/Home" className="flex items-center gap-2 hover:text-teal-300 font-medium">
+            <img src="/Static/Img/home.png" alt="Home" className="w-5 h-5" />
+            Home
+          </Link>
 
-  <a href="/Aboutus" className="flex items-center gap-2 hover:text-teal-300 font-medium">
-    <img src="/Static/Img/info.png" alt="About" className="w-5 h-5" />
-    About
-  </a>
+          <Link to="/Aboutus" className="flex items-center gap-2 hover:text-teal-300 font-medium">
+            <img src="/Static/Img/info.png" alt="About" className="w-5 h-5" />
+            About
+          </Link>
 
-  <a href="/Contactus" className="flex items-center gap-2 hover:text-teal-300 font-medium">
-    <img src="/Static/Img/customer-service.png" alt="Contact" className="w-5 h-5" />
-    Contact
-  </a>
+          <Link to="/Contactus" className="flex items-center gap-2 hover:text-teal-300 font-medium">
+            <img src="/Static/Img/customer-service.png" alt="Contact" className="w-5 h-5" />
+            Contact
+          </Link>
 
-</div>
-
+        </div>
 
         {/* MOBILE HAMBURGER */}
         <div className="md:hidden">
@@ -71,11 +71,11 @@ const Navbar = () => {
         }`}
       >
         <div className="flex flex-col items-center space-y-4 py-6">
-          <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
-          <a href="#rides" onClick={() => setMenuOpen(false)}>Rides</a>
-          <a href="#pricing" onClick={() => setMenuOpen(false)}>Pricing</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+          <Link to="/Home" onClick={() => setMenuOpen(false)}>Home</Link>
+          <Link to="/Rides" onClick={() => setMenuOpen(false)}>Rides</Link>
+          <Link to="/Pricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
+          <Link to="/Aboutus" onClick={() => setMenuOpen(false)}>About</Link>
+          <Link to="/Contactus" onClick={() => setMenuOpen(false)}>Contact</Link>
         </div>
       </div>
 
