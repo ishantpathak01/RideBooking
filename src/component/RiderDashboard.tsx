@@ -69,7 +69,6 @@ const RiderDashboard: React.FC = () => {
         </h1>
         <div className="flex gap-4 items-center mt-4 md:mt-0">
           <div className="text-sm text-gray-600">
-            🔋 Battery: 85%
           </div>
           <button
             onClick={() => setOnline(!online)}
